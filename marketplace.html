@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - E-Trashify Second-Hand Electronics</title>
+  <meta name="description" content="Buy, sell, or donate second-hand electronics and reusable e-waste components to extend device lifecycles.">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">♻</div>
+      <div class="brand-text">E-<span>Trashify</span></div>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">🗺 Locator Map</a></li>
+        <li><a href="marketplace.html" class="nav-link active">🛒 Marketplace</a></li>
+        <li><a href="rewards.html" class="nav-link">🎁 Rewards & Credits</a></li>
+      </ul>
+    </nav>
+
+    <div class="user-widget">
+      <div class="points-pill" title="Your Current Eco-Credit Points">
+        <span class="points-icon">⭐</span>
+        <span id="userCreditPoints">350</span> Pts
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('createListingModal')">+ Post Item</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div class="page-header">
+      <div>
+        <h1>Second-Hand Electronics Marketplace</h1>
+        <p style="color:var(--text-muted);">Give reusable electronics a second life. Buy, sell, or donate working gear.</p>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('createListingModal')">+ Post Electronics Listing</button>
+    </div>
+
+    <!-- Toolbar: Search & Filter Pills -->
+    <div class="marketplace-toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="marketplaceSearchInput" class="form-control" placeholder="Search laptops, headphones, spare parts...">
+      </div>
+
+      <div class="category-pills">
+        <button class="pill-btn active" data-category="All">All Items</button>
+        <button class="pill-btn" data-category="Laptops">Laptops</button>
+        <button class="pill-btn" data-category="Tablets">Tablets</button>
+        <button class="pill-btn" data-category="Audio Gear">Audio</button>
+        <button class="pill-btn" data-category="Gaming Accessories">Gaming</button>
+        <button class="pill-btn" data-category="Components">Components</button>
+        <button class="pill-btn" data-category="Free">🎁 Free / Donations</button>
+      </div>
+    </div>
+
+    <!-- Listings Grid -->
+    <div class="grid-listings" id="marketplaceGrid">
+      <!-- Populated dynamically via main.js -->
+    </div>
+
+  </main>
+
+  <!-- Create Listing Modal -->
+  <div class="modal-backdrop" id="createListingModal">
+    <div class="glass-panel modal-content">
+      <button class="modal-close" onclick="closeModal('createListingModal')">✕</button>
+      <h2 style="margin-bottom:1rem;">Post Item for Sale / Donation</h2>
+      
+      <form id="createListingForm">
+        <div class="input-group">
+          <label>Listing Title *</label>
+          <input type="text" id="listTitle" class="form-control" placeholder="e.g., Dell XPS 13 i7 Laptop" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="input-group">
+            <label>Category *</label>
+            <select id="listCategory" class="form-control" required>
+              <option value="Laptops">Laptops & PCs</option>
+              <option value="Smartphones">Smartphones</option>
+              <option value="Tablets">Tablets</option>
+              <option value="Audio Gear">Audio Gear</option>
+              <option value="Gaming Accessories">Gaming Accessories</option>
+              <option value="Components">Components & Cables</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Price ($) - Set 0 for Free *</label>
+            <input type="number" id="listPrice" class="form-control" placeholder="0 for donation" min="0" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Condition *</label>
+          <select id="listCondition" class="form-control" required>
+            <option value="Like New">Like New</option>
+            <option value="Good" selected>Good (Minor wear)</option>
+            <option value="Fair">Fair (Fully functional)</option>
+            <option value="Parts Only">Parts Only / Hobbyist</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Item Description *</label>
+          <textarea id="listDesc" class="form-control" rows="3" placeholder="Specify specs, battery life, included accessories, or flaws..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>Contact Info (Email or Phone) *</label>
+          <input type="text" id="listContact" class="form-control" placeholder="e.g., alex@gmail.com | (555) 019-2834" required>
+        </div>
+
+        <div class="input-group">
+          <label>Image URL (Optional)</label>
+          <input type="url" id="listImage" class="form-control" placeholder="https://example.com/photo.jpg (Default image used if empty)">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Publish Marketplace Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Seller Modal -->
+  <div class="modal-backdrop" id="contactSellerModal">
+    <div class="glass-panel modal-content">
+      <button class="modal-close" onclick="closeModal('contactSellerModal')">✕</button>
+      <div id="contactSellerModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Chatbot Button & Panel -->
+  <div class="chatbot-trigger" id="chatbotTrigger" title="Ask E-EcoBot AI Assistant">🤖</div>
+
+  <div class="glass-panel chatbot-modal" id="chatbotModal">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <span>🤖</span>
+        <div>
+          <div>E-EcoBot Assistant</div>
+          <span style="font-size:0.7rem; color:var(--primary-light); font-weight:normal;">● AI Recycling Advisor</span>
+        </div>
+      </div>
+      <button style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;" id="chatbotClose">✕</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chat-bubble bot">
+        👋 Need advice on selling or donating old electronics? Ask <b>E-EcoBot</b>!
+      </div>
+    </div>
+
+    <div class="chat-quick-replies">
+      <button class="chip-btn">💻 Laptop Points</button>
+      <button class="chip-btn">🔒 Data Wiping</button>
+    </div>
+
+    <div class="chatbot-input-bar">
+      <input type="text" id="chatInput" class="form-control" placeholder="Ask a question..." style="padding:0.5rem 0.8rem; font-size:0.85rem;">
+      <button class="btn btn-primary btn-sm" id="chatSendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 E-Trashify Integrated E-Waste Management Platform. All rights reserved.</p>
+  </footer>
+
+  <!-- Application JS Modules -->
+  <script src="static/js/db.js"></script>
+  <script src="static/js/main.js"></script>
+
+</body>
+</html>
