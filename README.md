@@ -11,7 +11,7 @@
 
 ## 🌐 Live Demo & Repository
 
-- 🚀 **Live Web App**: [https://e-trashify.vercel.app](https://e-trashify.vercel.app)
+- 🚀 **Live Web App**: [https://etrashify.vercel.app](https://etrashify.vercel.app)
 - 🐙 **GitHub Repository**: [https://github.com/gthMehul/E-trashify](https://github.com/gthMehul/E-trashify)
 
 ---
