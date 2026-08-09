@@ -2,7 +2,17 @@
 
 ![E-Trashify Banner](https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80)
 
+[![Live Demo](https://img.shields.io/badge/Vercel-Live%20Demo-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://e-trashify.vercel.app)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-06b6d4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gthMehul/E-trashify)
+
 **E-Trashify** is an integrated e-waste management platform designed to solve electronic waste disposal challenges. It allows users to locate certified e-waste dump yards on an interactive map, trade reusable second-hand electronics via a marketplace, and earn redeemable credit points for eco-friendly recycling actions.
+
+---
+
+## 🌐 Live Demo & Repository
+
+- 🚀 **Live Web App**: [https://e-trashify.vercel.app](https://e-trashify.vercel.app)
+- 🐙 **GitHub Repository**: [https://github.com/gthMehul/E-trashify](https://github.com/gthMehul/E-trashify)
 
 ---
 
@@ -60,6 +70,7 @@ E-trashify/
 │       ├── db.js           # LocalStorage DB service, atomic ledger & seed data generator
 │       ├── map.js          # Leaflet.js map controller & interactive marker filtering
 │       └── main.js         # App controller, auth state, marketplace, rewards & AI Chatbot
+├── vercel.json             # Vercel static deployment configuration
 └── README.md               # Comprehensive documentation
 ```
 
